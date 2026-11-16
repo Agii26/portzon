@@ -9,33 +9,50 @@ async function open(page: Page, path = "/") {
 
 test("home loads with the Build lens by default", async ({ page }) => {
   await open(page);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("ship");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("functional software");
   await expect(page.getByRole("button", { name: "Build" })).toHaveAttribute("aria-pressed", "true");
 });
 
-test("toggle switches to the Verify lens and updates the URL", async ({ page }) => {
+test("toggle switches to Verify and updates the URL", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "Verify" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("before");
-  await expect(page.getByRole("heading", { name: "How I write a test case" })).toBeVisible();
-  await expect(page).toHaveURL(/#verify$/);
-});
-
-test("deep link to #verify opens the Verify lens", async ({ page }) => {
-  await open(page, "/#verify");
   await expect(page.getByRole("button", { name: "Verify" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page).toHaveURL(/#verify$/);
+  await expect(page).toHaveURL(/lens=verify/);
 });
 
-test("keyboard shortcut v switches lens", async ({ page }) => {
+test("?lens=verify and legacy #verify open the Verify lens", async ({ page }) => {
+  for (const path of ["/?lens=verify", "/#verify"]) {
+    await open(page, path);
+    await expect(page.getByRole("button", { name: "Verify" })).toHaveAttribute("aria-pressed", "true");
+  }
+});
+
+test("navigation links point at real sections", async ({ page }) => {
   await open(page);
-  await page.keyboard.press("v");
-  await expect(page.getByRole("button", { name: "Verify" })).toHaveAttribute("aria-pressed", "true");
+  for (const id of ["about", "work", "skills", "experience", "contact"]) {
+    await expect(page.locator(`nav a[href="#${id}"]`)).toBeVisible();
+    await expect(page.locator(`section#${id}`)).toHaveCount(1);
+  }
+});
+
+test("resume file exists and contact links are real", async ({ page, request }) => {
+  await open(page);
+  const res = await request.get("/Rhey_Christian_Benzon_CV.pdf");
+  expect(res.ok()).toBeTruthy();
+  await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
+  await expect(page.locator('a[href*="linkedin.com/in/"]').first()).toBeVisible();
+});
+
+test("no placeholder text or dead links ship", async ({ page }) => {
+  await open(page, "/?lens=verify");
+  const text = await page.locator("body").innerText();
+  for (const bad of ["Add:", "fill in", "TODO", "PostGIS"]) expect(text).not.toContain(bad);
+  expect(await page.locator('a[href="#"]').count()).toBe(0);
 });
 
 for (const lens of ["build", "verify"]) {
   test(`no axe violations in ${lens} lens`, async ({ page }) => {
-    await open(page, `/#${lens}`);
+    await open(page, `/?lens=${lens}`);
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });

@@ -9,7 +9,7 @@ Portfolio with a Build / Verify lens: the same projects shown as dev work or as 
     npm test             # build + Playwright smoke + axe a11y checks
 
 ## Edit content
-Projects live in `content/projects.json`. The red "Add:" boxes are placeholders for your real QA details; set `verifyTodo` to `""` once filled.
+Projects live in `content/projects.json`. Each project has an optional `verify` line; leave it empty until you have a real QA detail to show. A test fails the build if placeholder text ships.
 
 ## Deploy
 Push to GitHub, import the repo in Vercel. CI (`.github/workflows/ci.yml`) runs type-check and tests on every push.

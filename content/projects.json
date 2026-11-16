@@ -1,32 +1,69 @@
 [
   {
-    "slug": "tradejournal",
-    "title": "TradeJournal",
-    "meta": ["2026", "Solo", "Live on Vercel"],
-    "summary": "A journal for discretionary traders: screenshots, pattern tags, psychology notes and analytics in one place.",
-    "build": "Next.js App Router with TypeScript, Prisma over Neon Postgres, Auth.js credentials auth, and a small design-token system (“Ink & Alabaster”) in Tailwind v4. Phase 1 covers the schema, auth and foundation.",
-    "verify": "Checked against the written roadmap spec, flow by flow: sign-up and login, creating and tagging a trade, and what the analytics show versus the entries.",
-    "verifyTodo": "Add: 2–3 real bugs you caught, with how you found them",
-    "tags": ["Next.js", "TypeScript", "Prisma", "Neon", "Auth.js", "Tailwind v4"]
-  },
-  {
     "slug": "paths",
     "title": "P.A.T.H.S.",
+    "status": "Internship team project",
     "meta": ["Jul–Dec 2025", "Team of 4, Agile", "Provincial IT Office, Bulacan"],
-    "summary": "A geospatial farm-monitoring system built during my government internship, demoed live to the office staff.",
-    "build": "Django with PostgreSQL/PostGIS for the spatial data, Leaflet.js for the map layer, hosted on PythonAnywhere.",
-    "verify": "Map output and records were checked against what the team expected before each demo.",
-    "verifyTodo": "Add: how the team tracked defects during sprints",
-    "tags": ["Django", "PostGIS", "Leaflet.js", "PythonAnywhere"]
+    "summary": "A farm-monitoring system built for the Provincial Veterinary Office of Bulacan to see farm and disease data on an interactive map.",
+    "role": "Frontend and QA. I also followed up with clients, set up meetings and ran requirement-gathering interviews.",
+    "features": ["Interactive map of farms and disease status", "Disease investigation and pet records", "Staff and administrator roles", "Live demo to the office staff"],
+    "build": "Django and PostgreSQL on the back end, Leaflet.js for the map, hosted on PythonAnywhere. My part was the frontend.",
+    "verify": "I tested features against the requirements we gathered from the client and confirmed the results with stakeholders.",
+    "stack": ["Django", "PostgreSQL", "Leaflet.js", "PythonAnywhere"],
+    "links": []
+  },
+  {
+    "slug": "restaurant",
+    "title": "Warm Vibe Bistro",
+    "status": "Deployed",
+    "meta": ["Personal project", "Solo", "Restaurant Management System"],
+    "summary": "A restaurant website where customers order online and pay, and staff run everything from an admin account.",
+    "role": "Solo: design, database, frontend and backend.",
+    "features": ["Online ordering with Stripe payments", "The restaurant is notified of new orders", "Reservations", "Admin dashboard for orders, menu, customers, payments and staff"],
+    "build": "Django and PostgreSQL with Stripe for payments. Cloudinary and Redis are in the stack, and I'm still a beginner with both.",
+    "verify": "",
+    "stack": ["Django", "PostgreSQL", "Stripe", "Redis", "Cloudinary"],
+    "image": { "src": "/img/restaurant-landing.webp", "alt": "Warm Vibe Bistro home page with the headline Food that warms the soul", "w": 1200, "h": 630 },
+    "links": [{ "label": "Live site", "href": "https://restaurant-website-v3qr.onrender.com/" }]
+  },
+  {
+    "slug": "library",
+    "title": "Digital Library System",
+    "status": "Deployed",
+    "meta": ["Personal project", "Built for a school", "Hostinger"],
+    "summary": "A library system where students borrow books with one RFID tap, and the system tracks every book.",
+    "role": "Full-stack development and functional testing.",
+    "features": ["RFID tap-to-borrow", "Book and borrower tracking", "Due dates and fines", "Email notifications"],
+    "build": "PHP and Laravel with MySQL, deployed on Hostinger.",
+    "verify": "I ran functional tests to check each feature against the client's documented requirements.",
+    "stack": ["PHP", "Laravel", "MySQL"],
+    "links": []
+  },
+  {
+    "slug": "tradejournal",
+    "title": "TradeJournal",
+    "status": "Deployed on Vercel",
+    "meta": ["2026", "Solo"],
+    "summary": "A journal for discretionary traders: log trades with screenshots, tag patterns, note how you felt, and review the results.",
+    "role": "Solo: design, database, frontend and backend.",
+    "features": ["Trade log with tag filters", "Screenshots and pattern tags", "Daily check-in for sleep, stress and mood", "CSV export"],
+    "build": "Next.js App Router with TypeScript, Prisma on Neon Postgres and Auth.js.",
+    "verify": "I checked the main flows against my written roadmap: sign-up and login, creating and tagging a trade, and the analytics against the entries.",
+    "stack": ["Next.js", "TypeScript", "Prisma", "Neon", "Auth.js"],
+    "image": { "src": "/img/tradejournal-landing.webp", "alt": "TradeJournal home page with the headline Every setup, every mistake, one honest record", "w": 1200, "h": 662 },
+    "links": [{ "label": "Live site", "href": "https://tradejournal-three-zeta.vercel.app" }]
   },
   {
     "slug": "stampify",
     "title": "Stampify",
-    "meta": ["2026", "Solo", "Release build ready"],
-    "summary": "A mobile app built with React Native and Expo. The production bundle is ready and waiting on Play Store submission.",
+    "status": "Release build ready",
+    "meta": ["2026", "Solo"],
+    "summary": "A mobile app built with React Native and Expo. The production Android bundle is ready for Play Store submission.",
+    "role": "Solo development.",
+    "features": ["Android App Bundle built for production"],
     "build": "React Native with Expo, packaged as a production Android App Bundle.",
     "verify": "",
-    "verifyTodo": "Add: devices and OS versions you tested on, and what broke",
-    "tags": ["React Native", "Expo", "Android AAB"]
+    "stack": ["React Native", "Expo", "Android"],
+    "links": []
   }
 ]
