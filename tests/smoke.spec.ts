@@ -13,6 +13,12 @@ test("home loads with the Build lens by default", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Build" })).toHaveAttribute("aria-pressed", "true");
 });
 
+test("cover shows the portrait with alt text and the cover CTAs work", async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole("img", { name: /Rhey Christian Benzon/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "View projects" })).toHaveAttribute("href", "#work");
+});
+
 test("toggle switches to Verify and updates the URL", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "Verify" }).click();

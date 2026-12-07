@@ -7,10 +7,11 @@ export type ProjectData = {
   links: { label: string; href: string }[];
 };
 
-export default function Project({ p }: { p: ProjectData }) {
+export default function Project({ p, n }: { p: ProjectData; n: number }) {
   return (
     <article className="proj" id={p.slug}>
-      {p.image && <Image className="shot" src={p.image.src} alt={p.image.alt} width={p.image.w} height={p.image.h} sizes="(max-width:760px) 100vw, 380px" />}
+      <span className="num" aria-hidden="true">{String(n).padStart(2, "0")}</span>
+      {p.image && <Image className="shot" src={p.image.src} alt={p.image.alt} width={p.image.w} height={p.image.h} sizes="(max-width:900px) 100vw, 380px" />}
       <div className="body">
         <p className="meta"><span className="status">{p.status}</span>{p.meta.map((m) => <span key={m}>{m}</span>)}</p>
         <h3>{p.title}</h3>

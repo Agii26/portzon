@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Anton, Bodoni_Moda, Inter, Mrs_Saint_Delafield } from "next/font/google";
 import "./globals.css";
 
-const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const serif = Bodoni_Moda({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-serif" });
+const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-display" });
+const script = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable: "--font-script" });
 
 const site = "https://portzon.vercel.app";
 const title = "Rhey Christian Benzon — Junior Software Developer";
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: site, siteName: "BNZN.dev", type: "website" },
   twitter: { card: "summary", title, description },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#121311" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ece9e2" };
 
 const person = {
   "@context": "https://schema.org", "@type": "Person", name: "Rhey Christian Benzon", jobTitle: "Junior Software Developer", url: site,
@@ -26,7 +28,7 @@ const lensScript = `try{var l=new URLSearchParams(location.search).get("lens")==
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-lens="build" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-lens="build" className={`${sans.variable} ${serif.variable} ${display.variable} ${script.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: lensScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
